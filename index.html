@@ -83,10 +83,11 @@ function hidItem(e){const h=cur.yr>2026||(cur.yr===2026&&cur.mo>=10);return !!((
 function build(box,items,withDone){
  items.forEach(it=>{
   if(it.plain){const id='f_'+it.k;state[it.k]=it.v;it.id=id;const r0=document.createElement('div');r0.className='row';
-   r0.innerHTML=`<label for="${id}">${it.l}</label><div><input id="${id}" type="text" inputmode="decimal" autocomplete="off" placeholder="${it.ph||''}"></div>`;box.appendChild(r0);
+   r0.innerHTML=`<label for="${id}">${it.l}</label><div><input id="${id}" type="text" inputmode="decimal" autocomplete="off" placeholder="${it.ph||''}"${it.neg?' style="width:calc(100% - 52px)"':''}>${it.neg?'<button type="button" class="sgn" title="Ganti plus/minus" style="width:44px;margin-left:8px;border:1px solid var(--bd);border-radius:8px;padding:8px 0;font:700 15px system-ui,Arial,sans-serif;background:var(--card);color:var(--tx);cursor:pointer">\u00b1</button>':''}</div>`;box.appendChild(r0);
    const fi=r0.querySelector('input');fi.value=it.v?(Number.isInteger(it.v)?fmt(it.v):it.v.toFixed(2)):'';
    const sg=t=>it.neg&&/^\s*[-\u2212]/.test(t)?-1:1,cl=t=>(sg(t)<0?'-':'')+t.replace(/,/g,'.').replace(/[^0-9.]/g,'');
    fi.oninput=()=>{const c=cl(fi.value);if(c!==fi.value)fi.value=c;state[it.k]=sg(c)*pn(c);calc()};
+   const sb=r0.querySelector('.sgn');if(sb)sb.onclick=()=>{const t=fi.value.trim();if(t===''||t==='-'){fi.value=t==='-'?'':'-';fi.focus();return}fi.value=t[0]==='-'?t.slice(1):'-'+t;fi.oninput();fi.focus()};
    fi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fi.blur()}};
    fi.onblur=()=>{if(fi.value===''||fi.value==='-')return;const n=sg(fi.value)*pn(fi.value);fi.value=Number.isInteger(n)?fmt(n):n.toFixed(2);state[it.k]=n;calc()};return}
   const id='f_'+(it.k.replace(/\W/g,'_'));state[it.k]=it.v;it.id=id;
